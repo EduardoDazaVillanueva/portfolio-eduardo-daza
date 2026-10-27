@@ -1,0 +1,42 @@
+---
+import { interests } from '../data/site.js';
+---
+
+<section id="sobre-mi" aria-labelledby="sobre-mi-titulo" class="border-t border-line px-5 py-24 md:px-10 md:py-40 xl:px-16">
+  <div class="mx-auto max-w-[110rem]">
+    <p class="meta" data-reveal>— Sobre mí</p>
+    <h2 id="sobre-mi-titulo" class="h-display mt-6 text-[clamp(2.3rem,9.5vw,9rem)]" data-reveal="1">
+      Código<br />con <span class="text-lime">intención.</span>
+    </h2>
+
+    <div class="mt-16 grid gap-16 md:mt-24 md:grid-cols-12">
+      <div class="md:col-span-5" data-reveal>
+        <p class="text-xl leading-relaxed md:text-2xl">
+          Me gusta desarrollar experiencias web que no solo funcionen bien, sino que también tengan una identidad
+          propia.
+        </p>
+        <p class="mt-6 leading-relaxed text-mute">
+          Disfruto combinando desarrollo frontend, atención al detalle e interacción para transformar ideas en
+          productos digitales. Los proyectos de esta página son la mejor forma de ver cómo trabajo.
+        </p>
+      </div>
+
+      <div class="md:col-span-6 md:col-start-7" data-reveal="1">
+        <h3 class="meta mb-6">Áreas de interés</h3>
+        <ol class="border-b border-line">
+          {
+            interests.map((item, i) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-6">
+                <span class="font-display text-sm font-bold text-lime">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <p class="font-display text-2xl font-bold tracking-tight md:text-3xl">{item.title}</p>
+                  <p class="mt-2 text-mute">{item.note}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

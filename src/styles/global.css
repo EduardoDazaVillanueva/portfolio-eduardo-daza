@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+
+@theme {
+  --color-ink: #0d0c0b;
+  --color-paper: #ece9e2;
+  --color-mute: #8f8c85;
+  --color-line: #2a2825;
+  --color-lime: #c8f53a;
+  --color-coral: #ff5a3c;
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Titulares: sans pesada, mayúsculas, interlineado compacto */
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+
+  /* Metadatos pequeños */
+  .meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+
+  /* Números grandes con trazo */
+  .num-outline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--num, currentColor);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Subrayado animado de los enlaces de navegación */
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+  }
+  .link-underline:hover,
+  .link-underline[aria-current="true"] {
+    background-size: 100% 1px;
+  }
+
+  /* Indicador de disponibilidad */
+  .dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-lime);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-lime) 60%, transparent);
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  /* Máscaras del titular del hero */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .hero-line > span {
+    display: block;
+  }
+
+  /* Elemento gráfico del hero */
+  /* Rejilla de puntos: la capa ::after, en lima, solo se ve dentro del foco (--mx / --my). */
+  .hero-field {
+    --mx: 72%;
+    --my: 40%;
+    --spot: 15rem;
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgb(236 233 226 / 0.16) 1.2px, transparent 1.7px);
+    background-size: 36px 36px;
+  }
+  .hero-field::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--color-lime) 1.9px, transparent 2.4px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(circle var(--spot) at var(--mx) var(--my), #000 0%, transparent 100%);
+    mask-image: radial-gradient(circle var(--spot) at var(--mx) var(--my), #000 0%, transparent 100%);
+  }
+  @media (max-width: 767px) {
+    .hero-field {
+      --spot: 9rem;
+    }
+  }
+
+  .cue {
+    display: block;
+    width: 1px;
+    height: 3.5rem;
+    background: linear-gradient(var(--color-lime), var(--color-lime)) 0 0 / 100% 40% no-repeat, var(--color-line);
+    animation: cue 2.2s ease-in-out infinite;
+  }
+}
+
+/* Estado inicial de las animaciones: solo si JS está activo (la clase "js" la pone un script inline). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Solo se oculta con opacidad: el desplazamiento lo gestiona GSAP (si el CSS también lo aplicara, GSAP lo sumaría en px). */
+.js .hero-line > span {
+  opacity: 0;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-lime) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 0.5rem transparent; }
+}
+@keyframes cue {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 220%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal],
+  .js .hero-line > span {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,63 @@
+---
+import Arrow from './Arrow.astro';
+import { site } from '../data/site.js';
+
+const year = new Date().getFullYear();
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.mailSubject)}`;
+---
+
+<section
+  id="inicio"
+  class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-5 pb-10 pt-32 md:px-10 md:pb-14 xl:px-16"
+>
+  <!-- Rejilla de puntos con un foco lima que sigue al cursor (o al toque). Solo decorativo. -->
+  <div class="hero-field" aria-hidden="true"></div>
+
+  <div class="mx-auto w-full max-w-[110rem]">
+    <p class="meta mb-8 flex items-center gap-4 md:mb-12" data-reveal>
+      <span>Portfolio</span>
+      <span class="h-px w-10 bg-line" aria-hidden="true"></span>
+      <span data-year>{year}</span>
+    </p>
+
+    <h1 class="h-display text-[clamp(2.5rem,10vw,9.5rem)]">
+      <span class="hero-line"><span>Desarrollo</span></span>
+      <span class="hero-line"><span>web con</span></span>
+      <span class="hero-line"><span class="text-lime">personalidad.</span></span>
+    </h1>
+
+    <div class="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end">
+      <p class="meta leading-loose md:col-span-4" data-reveal="1">
+        Desarrollador web creativo<br />
+        Código · Diseño · Interacción
+      </p>
+
+      <div class="md:col-span-5 md:col-start-6" data-reveal="2">
+        <p class="max-w-xl text-lg leading-relaxed text-paper/90 md:text-xl">
+          Soy Eduardo Daza Villanueva, desarrollador web. Me interesa combinar código, diseño e interacción para crear
+          experiencias digitales cuidadas, rápidas y con personalidad.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#proyectos"
+            class="inline-flex min-h-12 items-center justify-center gap-3 bg-lime px-6 py-3 font-semibold text-ink transition-colors hover:bg-paper"
+          >
+            Explorar proyectos
+            <Arrow direction="down" />
+          </a>
+          <a
+            href={mailto}
+            class="inline-flex min-h-12 items-center justify-center gap-3 border border-paper/30 px-6 py-3 font-semibold transition-colors hover:border-lime hover:text-lime"
+          >
+            Contactar conmigo
+            <Arrow direction="up-right" />
+          </a>
+        </div>
+      </div>
+
+      <div class="hidden justify-self-end md:col-span-1 md:col-start-12 md:block" aria-hidden="true">
+        <span class="cue"></span>
+      </div>
+    </div>
+  </div>
+</section>

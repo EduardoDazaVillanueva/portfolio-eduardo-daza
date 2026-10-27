@@ -1,0 +1,33 @@
+---
+import { stack } from '../data/site.js';
+---
+
+<section id="stack" aria-labelledby="stack-titulo" class="border-t border-line px-5 py-24 md:px-10 md:py-40 xl:px-16">
+  <div class="mx-auto max-w-[110rem]">
+    <p class="meta" data-reveal>— Stack tecnológico</p>
+    <h2 id="stack-titulo" class="h-display mt-6 text-[clamp(2.3rem,9.5vw,9rem)]" data-reveal="1">
+      Con qué<br />construyo
+    </h2>
+
+    <div class="mt-16 grid gap-16 md:mt-24 md:grid-cols-2 md:gap-10">
+      {
+        stack.map((group, g) => (
+          <div data-reveal={g}>
+            <h3 class="meta mb-4">{group.title}</h3>
+            <ul class="border-b border-line">
+              {group.items.map((item, i) => (
+                <li class="flex items-baseline justify-between gap-4 border-t border-line py-4 transition-colors duration-300 hover:text-lime">
+                  <span class="h-display text-[clamp(2rem,5.5vw,5rem)]">{item}</span>
+                  <span class="font-display text-sm font-bold text-mute" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {group.note && <p class="mt-4 text-sm text-mute">{group.note}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

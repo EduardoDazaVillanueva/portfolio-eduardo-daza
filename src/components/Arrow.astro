@@ -1,0 +1,22 @@
+---
+// Iconos de flecha en SVG (sustituyen a caracteres de texto o emojis).
+const { direction = 'up-right', class: className = '' } = Astro.props;
+
+const paths = {
+  'up-right': 'M3 13L13 3M5 3h8v8',
+  down: 'M8 2v12M3 9l5 5 5-5',
+  up: 'M8 14V2M3 7l5-5 5 5',
+};
+---
+
+<svg
+  class={`h-4 w-4 shrink-0 ${className}`}
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={paths[direction]}></path>
+</svg>

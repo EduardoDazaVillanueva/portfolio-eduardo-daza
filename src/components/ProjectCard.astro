@@ -1,0 +1,145 @@
+---
+import Arrow from './Arrow.astro';
+
+const { project: p } = Astro.props;
+
+// Cada proyecto tiene su propia composición. Las clases están completas para que Tailwind las detecte.
+const layouts = {
+  // Panorámica cinematográfica con bloque de información superpuesto.
+  cinematic: {
+    root: 'relative',
+    num: 'right-0 top-0 -translate-y-[55%] text-[clamp(6rem,17vw,15rem)] [--num:var(--color-coral)]',
+    figure: 'relative aspect-[4/3] overflow-hidden bg-ink md:aspect-video xl:aspect-[2/1] 2xl:aspect-[21/9]',
+    info: 'relative pt-8 xl:absolute xl:bottom-6 xl:left-6 xl:w-[27rem] xl:border xl:border-line xl:bg-ink xl:p-8',
+    meta: 'text-coral',
+    body: 'text-paper/80',
+    chip: 'border-line text-paper/80',
+    link: 'text-paper hover:text-lime',
+    focus: 'has-[a:focus-visible]:outline-lime',
+  },
+  // Lateral: imagen 16:9 a la izquierda y columna de texto a la derecha, alineada abajo y con filete lima.
+  side: {
+    root: 'relative grid gap-8 lg:grid-cols-12 lg:gap-10',
+    num: 'right-0 top-0 -translate-y-1/2 text-[clamp(5rem,14vw,12rem)] [--num:var(--color-paper)] lg:-translate-y-[45%]',
+    figure: 'relative aspect-video overflow-hidden bg-ink lg:col-span-8',
+    info: 'lg:col-span-4 lg:self-end lg:border-l lg:border-lime lg:pl-8',
+    meta: 'text-lime',
+    body: 'text-paper/80',
+    chip: 'border-line text-paper/80',
+    link: 'text-paper hover:text-lime',
+    focus: 'has-[a:focus-visible]:outline-lime',
+  },
+  // Flotante: imagen casi a todo el ancho y bloque de texto que cuelga de su esquina inferior derecha.
+  float: {
+    root: 'relative grid lg:grid-cols-12',
+    num: 'left-0 top-0 -translate-y-[55%] text-[clamp(5rem,14vw,12rem)] [--num:var(--color-lime)]',
+    figure: 'relative aspect-video overflow-hidden bg-ink lg:col-span-11',
+    info: 'relative mt-8 lg:z-10 lg:col-span-5 lg:col-start-8 lg:-mt-20 lg:border lg:border-line lg:bg-ink lg:p-8',
+    meta: 'text-coral',
+    body: 'text-paper/80',
+    chip: 'border-line text-paper/80',
+    link: 'text-paper hover:text-lime',
+    focus: 'has-[a:focus-visible]:outline-lime',
+  },
+  // Composición dinámica: la imagen se desplaza y el texto se solapa.
+  dynamic: {
+    root: 'relative grid gap-8 lg:grid-cols-12 lg:items-center',
+    num: 'right-2 bottom-0 translate-y-[20%] text-[clamp(5rem,14vw,12rem)] [--num:var(--color-lime)] lg:translate-y-1/2',
+    figure:
+      'relative aspect-[16/10] overflow-hidden bg-ink transition-transform duration-500 lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:-rotate-[1.2deg] lg:group-hover/card:rotate-0',
+    info: 'lg:z-10 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:bg-ink lg:p-10 lg:pl-0',
+    meta: 'text-lime',
+    body: 'text-paper/80',
+    chip: 'border-line text-paper/80',
+    link: 'text-paper hover:text-lime',
+    focus: 'has-[a:focus-visible]:outline-lime',
+  },
+  // Cartel: el texto va sobre la propia imagen, con un degradado oscuro en la base para que se lea.
+  overlay: {
+    root: 'relative',
+    num: 'right-4 top-4 z-20 text-[clamp(4rem,12vw,10rem)] [--num:var(--color-paper)] lg:right-8 lg:top-6',
+    figure:
+      "relative aspect-[4/3] overflow-hidden bg-ink lg:aspect-video lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:content-[''] lg:after:bg-[linear-gradient(to_top,#0d0c0b_0%,rgb(13_12_11/0.6)_40%,transparent_75%)]",
+    info: 'relative pt-8 lg:absolute lg:bottom-0 lg:left-0 lg:z-10 lg:max-w-2xl lg:p-10',
+    meta: 'text-lime',
+    body: 'text-paper/90',
+    chip: 'border-paper/30 text-paper/90',
+    link: 'text-paper hover:text-lime',
+    focus: 'has-[a:focus-visible]:outline-lime',
+  },
+};
+
+const v = layouts[p.layout] ?? layouts.editorial;
+---
+
+<article
+  class={`group/card outline-offset-8 has-[a:focus-visible]:outline-2 ${v.root} ${v.focus}`}
+  aria-labelledby={`proyecto-${p.id}`}
+>
+  <span class={`num-outline absolute z-20 ${v.num}`} aria-hidden="true">{p.number}</span>
+
+  <div class={v.figure}>
+    <img
+      src={p.image.src}
+      alt={p.image.alt}
+      width={p.image.width}
+      height={p.image.height}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
+    />
+    {
+      p.badge && (
+        <p class="absolute left-4 top-4 flex items-center gap-2 bg-ink px-3 py-2 text-xs uppercase tracking-[0.14em] text-paper">
+          <span class="dot" aria-hidden="true" />
+          {p.badge}
+        </p>
+      )
+    }
+    <!-- Enlace de la imagen: duplica el enlace de texto, por eso se oculta a la tecnología asistiva. -->
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabindex="-1"
+      aria-hidden="true"
+      class="absolute inset-0"></a>
+  </div>
+
+  <div class={v.info}>
+    <p class={`mb-4 flex flex-wrap items-center gap-x-3 text-xs uppercase tracking-[0.18em] ${v.meta}`}>
+      <span>Proyecto {p.number}</span>
+      <span aria-hidden="true">/</span>
+      <span>{p.kind}</span>
+    </p>
+
+    <h3 id={`proyecto-${p.id}`} class="h-display text-[clamp(2.2rem,5vw,4.5rem)]">{p.name}</h3>
+    {p.subtitle && <p class={`mt-2 text-sm uppercase tracking-[0.14em] ${v.meta}`}>{p.subtitle}</p>}
+
+    <p class={`mt-5 max-w-prose leading-relaxed ${v.body}`}>{p.description}</p>
+
+    {
+      p.tech.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tecnologías">
+          {p.tech.map((t) => (
+            <li class={`border px-3 py-1 text-xs uppercase tracking-wider ${v.chip}`}>{t}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={`mt-8 inline-flex min-h-11 items-center gap-3 font-semibold transition-colors ${v.link}`}
+    >
+      Visitar {p.name}
+      <span class="sr-only">(se abre en una pestaña nueva)</span>
+      <Arrow
+        direction="up-right"
+        class="transition-transform duration-300 group-hover/card:-translate-y-1 group-hover/card:translate-x-1"
+      />
+    </a>
+  </div>
+</article>

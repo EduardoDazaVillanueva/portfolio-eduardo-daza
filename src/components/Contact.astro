@@ -1,0 +1,63 @@
+---
+import Arrow from './Arrow.astro';
+import { site } from '../data/site.js';
+
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.mailSubject)}`;
+const links = [
+  { label: 'GitHub', href: site.github },
+  // LinkedIn solo aparece cuando se rellena site.linkedin.
+  ...(site.linkedin ? [{ label: 'LinkedIn', href: site.linkedin }] : []),
+];
+---
+
+<section id="contacto" aria-labelledby="contacto-titulo" class="border-t border-line px-5 py-24 md:px-10 md:py-40 xl:px-16">
+  <div class="mx-auto max-w-[110rem]">
+    <p class="meta" data-reveal>— Contacto</p>
+    <h2 id="contacto-titulo" class="h-display mt-6 text-[clamp(2.3rem,9vw,8.5rem)]" data-reveal="1">
+      ¿Creamos<br />algo <span class="text-lime">interesante?</span>
+    </h2>
+
+    <div class="mt-16 grid gap-12 md:mt-24 md:grid-cols-12">
+      <p class="max-w-xl text-lg leading-relaxed text-paper/90 md:col-span-5 md:text-xl" data-reveal>
+        Estoy abierto a nuevas oportunidades y a colaborar en proyectos digitales. Si buscas a alguien con interés por
+        el desarrollo web, el diseño y las experiencias interactivas, hablemos.
+      </p>
+
+      <div class="md:col-span-5 md:col-start-8" data-reveal="1">
+        <a
+          href={mailto}
+          class="inline-flex min-h-14 w-full items-center justify-between gap-4 bg-lime px-6 py-4 text-lg font-semibold text-ink transition-colors hover:bg-paper sm:w-auto sm:min-w-72"
+        >
+          Escríbeme un correo
+          <Arrow direction="up-right" class="h-5 w-5" />
+        </a>
+
+        <p class="mt-6 text-mute">
+          O directamente a
+          <a href={mailto} class="break-all text-paper underline decoration-line underline-offset-4 hover:text-lime">
+            {site.email}
+          </a>
+        </p>
+
+        <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-2 font-semibold transition-colors hover:text-lime"
+                >
+                  {link.label}
+                  <span class="sr-only">(se abre en una pestaña nueva)</span>
+                  <Arrow direction="up-right" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

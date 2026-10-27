@@ -1,0 +1,28 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects.js';
+---
+
+<section id="proyectos" aria-labelledby="proyectos-titulo" class="px-5 py-24 md:px-10 md:py-40 xl:px-16">
+  <div class="mx-auto max-w-[110rem]">
+    <header class="border-t border-line pt-6">
+      <p class="meta" data-reveal>— Proyectos</p>
+      <h2 id="proyectos-titulo" class="h-display mt-6 text-[clamp(2.3rem,9.5vw,9rem)]" data-reveal="1">
+        Trabajo<br />seleccionado
+      </h2>
+      <p class="mt-8 max-w-sm text-lg text-mute md:ml-[58.333%]" data-reveal="2">
+        Cuatro proyectos. Diferentes retos. Una misma obsesión por los detalles.
+      </p>
+    </header>
+
+    <div class="mt-20 flex flex-col gap-28 md:mt-32 md:gap-48">
+      {
+        projects.map((project) => (
+          <div data-reveal>
+            <ProjectCard project={project} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

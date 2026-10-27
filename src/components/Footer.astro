@@ -1,0 +1,36 @@
+---
+import Arrow from './Arrow.astro';
+import { site } from '../data/site.js';
+
+const year = new Date().getFullYear();
+const links = [
+  { label: 'GitHub', href: site.github },
+  ...(site.linkedin ? [{ label: 'LinkedIn', href: site.linkedin }] : []),
+];
+---
+
+<footer class="border-t border-line px-5 py-8 md:px-10 xl:px-16">
+  <div class="mx-auto flex max-w-[110rem] flex-col gap-6 text-sm text-mute md:flex-row md:items-center md:justify-between">
+    <p>© <span data-year>{year}</span> {site.name}</p>
+
+    <nav aria-label="Enlaces del pie" class="flex flex-wrap items-center gap-x-8 gap-y-2">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center transition-colors hover:text-lime"
+          >
+            {link.label}
+            <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        ))
+      }
+      <a href="#inicio" class="inline-flex min-h-11 items-center gap-2 text-paper transition-colors hover:text-lime">
+        Volver al inicio
+        <Arrow direction="up" />
+      </a>
+    </nav>
+  </div>
+</footer>
